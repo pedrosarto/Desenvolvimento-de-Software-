@@ -12,35 +12,6 @@ Sistema web estilo Kanban projetado para que lojistas e atendentes cadastrem e m
 
 ---
 
-## Estrutura do Repositório
-
-```text
-├── 01_descoberta/
-│   ├── 01_visao_do_produto.md
-│   ├── 02_personas.md
-│   └── 03_product_backlog.md
-├── 02_refinamento/
-│   ├── 01_product_backlog_refinado.md
-│   └── img/
-│       ├── wireframe-cadastro-pedidos.png
-│       ├── wireframe-quadro-kanban.png
-│       └── wireframe-painel-tempo-real.png
-└── README.md
-```
-
----
-
-## Artefatos Documentados
-
-| Etapa | Artefato | Descrição |
-| :--- | :--- | :--- |
-| **Etapa 1 — Descoberta** | [`01_visao_do_produto.md`](./01_descoberta/01_visao_do_produto.md) | Proposta de valor, problema resolvido e diferencial competitivo |
-| **Etapa 1 — Descoberta** | [`02_personas.md`](./01_descoberta/02_personas.md) | Perfis de **Lojista** e **Atendente**, dores e objetivos |
-| **Etapa 1 — Descoberta** | [`03_product_backlog.md`](./01_descoberta/03_product_backlog.md) | Backlog inicial e priorização macro |
-| **Etapa 2 — Refinamento** | [`01_product_backlog_refinado.md`](./02_refinamento/01_product_backlog_refinado.md) | 13 histórias de usuário (Connextra), critérios BDD (Gherkin), wireframes, matriz INVEST e plano de sprints |
-
----
-
 ## Resumo do Backlog Refinado (MVP)
 
 | Funcionalidade | Histórias | Pontos | Prioridade Predominante |
