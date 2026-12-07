@@ -5,16 +5,6 @@
 
 ---
 
-## 1. Artefatos da Etapa 1
-
-Consulte os seguintes artefatos da etapa anterior para alinhar o contexto e as decisões que fundamentarão esta etapa.
-
-| Artefato | Localização | Propósito |
-| :---- | :---- | :---- |
-| **Visão do Produto** | [`../01_descoberta/01_visao_do_produto.md`](../01_descoberta/01_visao_do_produto.md) | Estabelece a proposta de valor e diferencial competitivo |
-| **Personas** | [`../01_descoberta/02_personas.md`](../01_descoberta/02_personas.md) | Define os públicos-alvo, dores e expectativas |
-| **Product Backlog (v1)** | [`../01_descoberta/03_product_backlog.md`](../01_descoberta/03_product_backlog.md) | Lista as funcionalidades preliminares e sua priorização |
-
 > **Nota sobre Personas:** As histórias abaixo utilizam **Lojista** (dono/gerente, focado em controle, auditoria e métricas do negócio) e **Atendente** (operador diário do quadro, focado em agilidade no atendimento).
 
 ### Funcionalidades do MVP
