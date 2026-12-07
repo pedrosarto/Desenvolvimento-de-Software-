@@ -11,7 +11,7 @@
 
 | ID | Funcionalidade | Nº de histórias | Wireframe associado |
 | :---- | :---- | :---: | :---- |
-| **FN-01** | Cadastro e Gestão de Pedidos | 4 | [`wireframe-cadastro-pedidos.png`](./ModeloMVP/wireframe-cadastro-pedidos.png) |
+| **FN-01** | Cadastro e Gestão de Pedidos | 4 | [`wireframe-cadastro-pedidos.png`](./Modelo_MVP/wireframe-cadastro-pedidos.png) |
 | **FN-02** | Quadro Kanban e Gerenciamento de Estados | 5 | [`wireframe-quadro-kanban.png`](./img/wireframe-quadro-kanban.png) |
 | **FN-03** | Atualização em Tempo Real e Painéis | 4 | [`wireframe-painel-tempo-real.png`](./img/wireframe-painel-tempo-real.png) |
 
