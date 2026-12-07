@@ -1,3 +1,4 @@
+<img width="1100" height="770" alt="wireframe-cadastro-pedidos" src="https://github.com/user-attachments/assets/fa4aa921-386c-43cb-99bc-fa41e7b21039" />
 # ETAPA 2: BACKLOG DO PRODUTO REFINADO
 
 **Produto:** Sistema Kanban de Pedidos para Lojistas  
