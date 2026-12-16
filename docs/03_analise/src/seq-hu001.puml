@@ -1,0 +1,43 @@
+@startuml seq-hu001
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign left
+skinparam ParticipantPadding 12
+autonumber
+title HU-001 — Cadastrar novo pedido
+
+actor Lojista
+participant "FormularioNovoPedido\n<<interface>>" as Form
+participant Quadro
+participant Pedido
+participant RegistroHistorico
+participant ServicoSincronizacao
+participant PainelResumo
+
+Lojista -> Form : preenche os campos e clica\n"Salvar e fechar"
+Form -> Quadro : registrarPedido(dados, operador)
+activate Quadro
+Quadro -> Pedido : validar(dados)
+activate Pedido
+
+alt Cenário 2 e 3 [Validação]: cliente/itens vazios ou valor ≤ 0
+  Pedido --> Quadro : ErroValidacao(campo, mensagem)
+  Quadro --> Form : erro de validação
+  Form --> Lojista : exibe mensagem no campo\ne mantém o formulário aberto\ncom os dados preenchidos
+else Cenário 1: dados válidos
+  Pedido --> Quadro : ok
+  deactivate Pedido
+  Quadro -> Quadro : proximoNumero()
+  Quadro -> Pedido ** : criar(numero, dados)\n[estado = NOVO, dataCriacao = agora]
+  Quadro -> RegistroHistorico ** : registrarCriacao(pedido, operador)
+  Quadro -> ServicoSincronizacao : publicarEvento(PedidoCriado)
+  activate ServicoSincronizacao
+  ServicoSincronizacao -> PainelResumo : recalcular()
+  ServicoSincronizacao -> ServicoSincronizacao : difundirAosOperadores(PedidoCriado)\n[em até 2 s — HU-010]
+  deactivate ServicoSincronizacao
+  Quadro --> Form : pedido criado
+  Form --> Lojista : fecha o formulário, exibe o cartão em "Novo"\ne "Pedido criado com sucesso!"
+end
+deactivate Quadro
+@enduml

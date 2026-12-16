@@ -1,0 +1,107 @@
+@startuml modelo-dominio
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName Arial
+skinparam ClassBackgroundColor #FDFDFD
+skinparam ClassBorderColor #444
+skinparam ArrowColor #444
+skinparam nodesep 70
+skinparam ranksep 80
+title Modelo de Domínio — Sistema Kanban de Pedidos (MVP)
+
+class Pedido {
+  - numero : int
+  - cliente : String
+  - telefone : String [0..1]
+  - itens : String
+  - valorTotal : decimal
+  - observacoes : String [0..1]
+  - estado : EstadoPedido
+  - dataCriacao : DateTime
+  - dataEntrega : DateTime [0..1]
+  - motivoCancelamento : String [0..1]
+  + validar(dados) : ErroValidacao
+  + editar(dados)
+  + mudarEstado(destino, operador)
+  + cancelar(motivo, operador)
+  + estaFinalizado() : boolean
+  + tempoDeAtendimento() : Duration
+}
+
+enum EstadoPedido <<enumeration>> {
+  NOVO
+  EM_PREPARO
+  PRONTO
+  ENTREGUE
+  CANCELADO
+  + ehFinal() : boolean
+}
+
+class MaquinaDeEstados {
+  + validarTransicao(origem, destino) : Resultado
+  + proximoEstado(estado) : EstadoPedido
+  + estadoAnterior(estado) : EstadoPedido
+}
+
+class RegistroHistorico {
+  - tipo : TipoEvento
+  - estadoAnterior : EstadoPedido [0..1]
+  - novoEstado : EstadoPedido
+  - dataHora : DateTime
+  - motivo : String [0..1]
+  + registrarCriacao(pedido, operador)
+  + registrarTransicao(pedido, origem, destino, operador)
+  + registrarCancelamento(pedido, motivo, operador)
+}
+
+class Operador {
+  - nome : String
+  - perfil : Perfil
+  + identificar(nome)
+}
+
+class Quadro {
+  + registrarPedido(dados, operador) : Pedido
+  + moverPedido(numero, destino, operador)
+  + cancelarPedido(numero, motivo, operador)
+  + proximoNumero() : int
+  + contadoresPorColuna() : Map
+  + buscar(termo) : List
+  + filtrarCancelados() : List
+  + destacarNovoPedido(pedido)
+}
+
+class PainelResumo {
+  - pedidosHoje : int
+  - emAberto : int
+  - tempoMedio : Duration
+  - faturamento : decimal
+  + recalcular()
+}
+
+class ServicoSincronizacao {
+  - statusConexao : StatusConexao
+  + publicarEvento(evento)
+  + difundirAosOperadores(evento)
+  + reconectar()
+  + ressincronizar(operador)
+}
+
+Quadro "1" *-- "0..*" Pedido : contém >
+Quadro "1" -- "1" PainelResumo : exibe >
+Quadro "1" -- "1" ServicoSincronizacao : usa >
+Quadro "0..*" -- "1..*" Operador : operado por >
+Pedido "1" *-- "1..*" RegistroHistorico : possui >
+Pedido "0..*" -- "1" EstadoPedido : está em >
+Pedido "0..*" ..> "1" MaquinaDeEstados : consulta
+RegistroHistorico "0..*" -- "1" Operador : autor >
+ServicoSincronizacao "1" -- "0..*" Operador : conectados >
+PainelResumo "1" ..> "0..*" Pedido : agrega
+
+note right of Quadro
+  As 4 colunas (Novo, Em Preparo,
+  Pronto, Entregue) são a visão
+  do Quadro sobre o EstadoPedido.
+end note
+@enduml

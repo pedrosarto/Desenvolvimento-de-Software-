@@ -1,0 +1,54 @@
+@startuml seq-hu006
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign left
+skinparam ParticipantPadding 10
+autonumber
+title HU-006 — Mover pedido entre colunas (com validação da HU-007 e sincronização da HU-010)
+
+actor Atendente
+participant "TelaQuadro\n<<interface>>" as Tela
+participant Quadro
+participant Pedido
+participant MaquinaDeEstados
+participant RegistroHistorico
+participant ServicoSincronizacao
+participant PainelResumo
+
+Atendente -> Tela : arrasta o cartão #101\nde "Novo" para "Em Preparo"
+Tela -> Quadro : moverPedido(101, EM_PREPARO, operador)
+activate Quadro
+Quadro -> Pedido : mudarEstado(EM_PREPARO, operador)
+activate Pedido
+Pedido -> MaquinaDeEstados : validarTransicao(NOVO, EM_PREPARO)
+activate MaquinaDeEstados
+
+alt HU-006 Cenário 1: avanço para o estado imediatamente seguinte
+  MaquinaDeEstados --> Pedido : permitida
+  deactivate MaquinaDeEstados
+  Pedido -> Pedido : estado = EM_PREPARO
+  Pedido -> RegistroHistorico ** : registrarTransicao(pedido, NOVO, EM_PREPARO, operador)
+  Pedido --> Quadro : ok
+  deactivate Pedido
+  Quadro -> Quadro : contadoresPorColuna()
+  Quadro -> ServicoSincronizacao : publicarEvento(PedidoMovido)
+  activate ServicoSincronizacao
+  ServicoSincronizacao -> PainelResumo : recalcular()
+  ServicoSincronizacao -> ServicoSincronizacao : difundirAosOperadores(PedidoMovido)\n[em até 2 s — HU-010]
+  deactivate ServicoSincronizacao
+  Quadro --> Tela : pedido movido + contadores
+  Tela --> Atendente : cartão exibido em "Em Preparo"\ncom contadores atualizados
+else HU-007 Cenário 1 [Exceção]: salto de etapa (ex.: Novo → Pronto)
+  MaquinaDeEstados --> Pedido : negada("Não é possível pular etapas")
+  Pedido --> Quadro : ErroTransicao
+  Quadro --> Tela : transição bloqueada
+  Tela --> Atendente : alerta "Não é possível pular etapas"\ne o cartão permanece em "Novo"
+else HU-007 Cenário 3 [Exceção]: pedido finalizado (Entregue/Cancelado)
+  MaquinaDeEstados --> Pedido : negada("Pedidos finalizados não podem ser movidos")
+  Pedido --> Quadro : ErroTransicao
+  Quadro --> Tela : transição bloqueada
+  Tela --> Atendente : alerta "Pedidos finalizados\nnão podem ser movidos"
+end
+deactivate Quadro
+@enduml
